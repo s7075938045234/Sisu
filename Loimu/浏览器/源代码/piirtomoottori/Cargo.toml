@@ -1,0 +1,24 @@
+[package]
+name = "loimu-piirtomoottori"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+loimu-nayttokoodi.workspace = true
+yhteys-kuljetus.workspace = true
+tiny-skia = "0.11.4"
+ttf-parser = "0.25.1"
+png = "0.17.16"
+libc = "0.2.189"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.4"
+block2 = "0.6.2"
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["CGContext", "CGImage", "CGColorSpace", "CGDataProvider"] }
+objc2-foundation = { version = "0.3.2", features = ["NSString", "NSGeometry", "NSData", "NSThread", "NSValue", "NSTimer", "NSDate", "NSNotification"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSApplication", "NSWindow", "NSView", "NSResponder", "NSGraphicsContext", "NSGraphics", "NSColor", "NSImage", "NSMenu", "NSMenuItem", "NSEvent", "NSRunningApplication", "objc2-core-graphics", "objc2-core-foundation"] }
+
+[dev-dependencies]
+loimu-kenttakieli.workspace = true

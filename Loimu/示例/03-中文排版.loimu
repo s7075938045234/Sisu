@@ -1,0 +1,28 @@
+# 中文与 Unicode 排版
+
+aine 浅色 ⟦
+    tausta · sävy⟨246; 242; 233⟩
+    teksti · sävy⟨26; 38; 33⟩
+    sisennys · 40
+⟧
+
+kenttä 中文排版 ⟦
+    nimi · "中文排版"
+    mitta · 900 × 480
+    aine · 浅色
+
+    alue 标题 ⟨auto⟩
+        teksti · "中文排版测试"
+        koko · 36
+        paino · vahva
+    .
+
+    alue 正文 ⟨täytä⟩
+        teksti · "字体、行宽与像素对齐都由浏览器自己处理。"
+        koko · 20
+        teksti · "Sisu ja Loimu 是两个独立语言，共用同一套工具链。"
+        koko · 16
+        teksti · "标点：，。！？；：「」『』（）"
+        koko · 16
+    .
+⟧

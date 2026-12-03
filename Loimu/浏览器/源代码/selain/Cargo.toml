@@ -1,0 +1,15 @@
+[package]
+name = "loimu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "loimu"
+path = "src/main.rs"
+
+[dependencies]
+loimu-kenttakieli.workspace = true
+loimu-nayttokoodi.workspace = true
+loimu-piirtomoottori.workspace = true
+yhteys-sopimukset.workspace = true

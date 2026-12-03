@@ -1,0 +1,67 @@
+# 卡片、并排区域、输入框和按钮
+#
+# himmeä 与 强调 是两种材料；这里只做静态版式，不连接后台。
+
+aine 纸 ⟦
+    tausta · sävy⟨246; 242; 233⟩
+    teksti · sävy⟨30; 38; 33⟩
+    sisennys · 28
+⟧
+
+aine 卡片 ⟦
+    tausta · sävy⟨255; 255; 255⟩
+    teksti · sävy⟨30; 38; 33⟩
+    reuna · sävy⟨225; 220; 208⟩
+    reunuksen_leveys · 1
+    pyöreys · 16
+    sisennys · 20
+⟧
+
+aine 强调 ⟦
+    tausta · sävy⟨15; 107; 85⟩
+    teksti · sävy⟨255; 255; 255⟩
+    pyöreys · 10
+⟧
+
+tila 状态 ⟦
+    错误 · ""
+⟧
+
+kenttä 名片 ⟦
+    nimi · "名片"
+    mitta · 900 × 420
+    aine · 纸
+
+    alue 标题 ⟨auto⟩
+        teksti · "示例卡片"
+        koko · 30
+        paino · vahva
+    .
+
+    alue 内容 ⟨täytä⟩
+        jako · rinnakkain
+        väli · 20
+        aine · 卡片
+
+        alue 左栏 ⟨täytä⟩
+            teksti · "这是一段说明文字。"
+            koko · 16
+            teksti · "布局由 Loimu 自己计算，不经过网页引擎。"
+            koko · 14
+        .
+
+        alue 右栏 ⟨360⟩
+            aine · 卡片
+            syöte · 名字
+            vihje · "输入你的名字"
+            painike · "确定"
+            kosketus ⇒ 确认
+            leveys · 120
+        .
+    .
+⟧
+
+viesti 确认
+    pyyntö · "确认"
+    virhe · 错误
+.

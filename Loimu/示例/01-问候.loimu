@@ -1,0 +1,19 @@
+# 最小页面：一块材料、一个区域、一行文字
+
+aine 纸 ⟦
+    tausta · sävy⟨246; 242; 233⟩
+    teksti · sävy⟨30; 38; 33⟩
+    sisennys · 32
+⟧
+
+kenttä 问候 ⟦
+    nimi · "问候"
+    mitta · 720 × 360
+    aine · 纸
+
+    alue 正文 ⟨täytä⟩
+        teksti · "你好，Loimu。"
+        koko · 40
+        paino · vahva
+    .
+⟧

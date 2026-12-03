@@ -1,0 +1,115 @@
+# Varastonhallinnan Loimu-kenttä.
+
+aine Vaalea ⟦
+    tausta · sävy⟨246; 242; 233⟩
+    teksti · sävy⟨26; 38; 33⟩
+    sisennys · 28
+⟧
+
+aine Kortti ⟦
+    tausta · sävy⟨255; 255; 255⟩
+    teksti · sävy⟨26; 38; 33⟩
+    reuna · sävy⟨225; 220; 208⟩
+    reunuksen_leveys · 1
+    pyöreys · 18
+    sisennys · 22
+⟧
+
+aine Pääpainike ⟦
+    tausta · sävy⟨15; 107; 85⟩
+    teksti · sävy⟨255; 255; 255⟩
+    pyöreys · 12
+⟧
+
+aine Syöte ⟦
+    tausta · sävy⟨255; 255; 255⟩
+    teksti · sävy⟨26; 38; 33⟩
+    reuna · sävy⟨205; 199; 186⟩
+    reunuksen_leveys · 1
+    pyöreys · 10
+⟧
+
+tila Näkymä ⟦
+    tuotteet · ""
+    virhe · ""
+    tila · "Valmis"
+⟧
+
+kenttä Varasto ⟦
+    nimi · "Varastonhallinta"
+    mitta · 1180 × 760
+    aine · Vaalea
+    yhteys · "127.0.0.1:18787"
+    aloitus · PaivitaLista
+
+    alue Ylapalkki ⟨72⟩
+        jako · rinnakkain
+        väli · 24
+        teksti · "Varasto"
+        koko · 30
+        paino · vahva
+        teksti · tila
+        koko · 14
+    .
+
+    alue Lomake ⟨auto⟩
+        jako · rinnakkain
+        väli · 12
+        aine · Kortti
+        pinta Tunnus
+            syöte · tunnus
+            vihje · "Tunnus"
+            leveys · 150
+        .
+        pinta Nimi
+            syöte · nimi
+            vihje · "Tuotteen nimi"
+            leveys · 330
+        .
+        pinta Maara
+            syöte · maara
+            vihje · "Määrä"
+            leveys · 110
+        .
+        pinta Lisaa
+            painike · "Lisää tuote"
+            kosketus ⇒ LisaaTuote
+            leveys · 150
+        .
+        pinta Paivita
+            painike · "Päivitä"
+            kosketus ⇒ PaivitaLista
+            leveys · 120
+        .
+    .
+
+    alue TaulukkoAlue ⟨täytä⟩
+        aine · Kortti
+        taulukko Tuotteet
+            lähde · tuotteet
+            sarake · tunnus "Tunnus" 150
+            sarake · nimi "Nimi" 0
+            sarake · määrä "Määrä" 120
+        .
+    .
+
+    alue Alapalkki ⟨auto⟩
+        jako · rinnakkain
+        teksti · virhe
+        koko · 14
+        väri · sävy⟨170; 55; 48⟩
+    .
+⟧
+
+viesti PaivitaLista
+    pyyntö · "listaa"
+    vastaus · tuotteet
+    virhe · virhe
+.
+
+viesti LisaaTuote
+    pyyntö · "lisaa"
+    syöte · tunnus, nimi, maara
+    virhe · virhe
+    sitten · PaivitaLista
+.

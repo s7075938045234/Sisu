@@ -1,0 +1,65 @@
+# 表格、状态与消息
+#
+# 这个页面可以被浏览器直接画成图片。要真正取数据，需要有一个
+# 监听本机端口的后台程序回应 listaa 请求；没有后台时表格为空。
+
+aine 纸 ⟦
+    tausta · sävy⟨246; 242; 233⟩
+    teksti · sävy⟨26; 38; 33⟩
+    sisennys · 28
+⟧
+
+aine 卡片 ⟦
+    tausta · sävy⟨255; 255; 255⟩
+    teksti · sävy⟨26; 38; 33⟩
+    reuna · sävy⟨225; 220; 208⟩
+    reunuksen_leveys · 1
+    pyöreys · 16
+    sisennys · 20
+⟧
+
+tila 视图 ⟦
+    商品 · ""
+    错误 · ""
+    状态 · "就绪"
+⟧
+
+kenttä 库存 ⟦
+    nimi · "库存"
+    mitta · 1080 × 700
+    aine · 纸
+    yhteys · "127.0.0.1:18787"
+    aloitus · 刷新
+
+    alue 顶栏 ⟨64⟩
+        jako · rinnakkain
+        väli · 20
+        teksti · "库存"
+        koko · 28
+        paino · vahva
+        teksti · 状态
+        koko · 14
+    .
+
+    alue 表格区 ⟨täytä⟩
+        aine · 卡片
+        taulukko 商品表
+            lähde · 商品
+            sarake · 编号 "编号" 140
+            sarake · 名称 "名称" 0
+            sarake · 数量 "数量" 110
+        .
+    .
+
+    alue 底栏 ⟨auto⟩
+        teksti · 错误
+        koko · 14
+        väri · sävy⟨170; 55; 48⟩
+    .
+⟧
+
+viesti 刷新
+    pyyntö · "listaa"
+    vastaus · 商品
+    virhe · 错误
+.
